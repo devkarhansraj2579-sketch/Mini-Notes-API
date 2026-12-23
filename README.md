@@ -65,7 +65,6 @@ MNA/
 │   ├── register.html
 │   └── register.js
 │
-├── .env
 ├── .gitignore
 └── README.md
 ```
