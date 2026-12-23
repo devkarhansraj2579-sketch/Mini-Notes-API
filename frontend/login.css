@@ -1,0 +1,221 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f5f5ed;
+    color: #29352d;
+    min-height: 100vh;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    background:
+        radial-gradient(circle at 10% 15%, #e3ebdc 0, transparent 30%),
+        radial-gradient(circle at 90% 85%, #e8e5d8 0, transparent 30%),
+        #f5f5ed;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 460px;
+    background: rgba(255, 255, 255, 0.88);
+    padding: 45px;
+    border: 1px solid #e8eae2;
+    border-radius: 25px;
+    box-shadow: 0 20px 60px rgba(44, 63, 47, 0.09);
+    animation: appear 0.6s ease;
+}
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: #29352d;
+    margin-bottom: 48px;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #171717;
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+
+.small-heading {
+    color: #78977e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.welcome-text h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 36px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -1px;
+    margin-bottom: 13px;
+}
+
+.subtitle {
+    color: #929a91;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #e4e8df;
+    border-radius: 11px;
+    outline: none;
+    background: #fafbf8;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.form-group input:focus {
+    border-color: #78977e;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(120, 151, 126, 0.12);
+}
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 8px 0 26px;
+    font-size: 12px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #777f76;
+}
+
+.remember input {
+    accent-color: #78977e;
+}
+
+a {
+    color: #66856d;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    color: #45644c;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 11px;
+    background: #78977e;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.login-btn span {
+    margin-left: 8px;
+    font-size: 17px;
+}
+
+.login-btn:hover {
+    background: #58745e;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(88, 116, 94, 0.2);
+}
+
+#message {
+    font-size: 13px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 27px;
+    font-size: 12px;
+    color: #929a91;
+}
+
+.register-link a {
+    margin-left: 4px;
+}
+
+.footer-text {
+    text-align: center;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0e9;
+    color: #a3aaa1;
+    font-size: 11px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+    .login-card {
+        padding: 30px 23px;
+    }
+
+    .welcome-text h1 {
+        font-size: 31px;
+    }
+}

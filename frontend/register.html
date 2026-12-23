@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content = width=device-width, initial-scale="1.0">
+
+    <title>Register | MINI NOTES</title>
+
+    <link rel="stylesheet" href="login.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;7007family=Outfit:wgt@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+
+            <div class="logo">
+                <div class="logo-icon">∞</div>
+                <span>Mini Notes.</span>
+            </div>
+
+            <div class="welcome-text">
+                <p class ="small-heading"> GET STARTED</p>
+
+                <h1> Create your Account.</h1>
+
+                <p class="subtitle">
+                    Create an account and keep your thoughts organized.
+                </p>
+            </div>
+
+            <form id ="register-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required
+                        >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="you@example.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Minimum 8 Character"
+                        minlength="8"
+                        required
+                       >
+                </div>
+                <button type="submit" class="login-btn">
+                    Create Account <span>-></span>
+                </button>
+
+                <p id="message"></p>
+            </form>
+
+            <div class="register-link">
+                Already have an account?
+                <a href="login.html">Sign in </a>
+            </div>
+
+            <div class="footer-text">
+                made for your thoughts ♡
+            </div>
+
+        </div>
+    </div>
+
+    <script src="register.js"></script>
+
+</body>
+</html>

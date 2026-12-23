@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name ="viewport" content="with=device-width, initial-scale=1.0">
+    <title>Login | MINI NOTES</title>
+
+    <link rel ="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sana:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <div class="logo-icon">∞</div>
+                <span> Mini Notes.</span>
+            </div>
+
+            <div class="welcome-text">
+                <p class="small-heading"> WELCOME BACK</p>
+                <h1>Sign in to your <br>workspace.</h1>
+                <p class="subtitle">
+                    Your thoughts, ideas and notes are waiting for you.
+                </p>
+            </div>
+
+            <form id="login-form">
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="you@example.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for ="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <div class="form-options">
+                    <label class="remember">
+                        <input type="checkbox" id="remember">
+                        Remember me
+                    </label>
+
+                    <a href="#">Forget password?</a>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Sign In <span>-></span>
+                </button>
+
+                <p id="message"></p>
+            </form>
+
+            <div class="register-link">
+                Don't have an account?
+                <a href="register.html">Create account</a>
+            </div>
+
+            <div class="footer-text">
+                Made for you thoughts ♡
+            </div>
+        </div>
+    </div>
+<script src="login.js"></script>
+
+</body>
+</html>
