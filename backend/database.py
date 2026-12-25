@@ -7,14 +7,22 @@ from dotenv import load_dotenv
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
+# CA certificate path
+CA_CERT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ca.pem")
+
 
 def get_connection():
     connection = mysql.connector.connect(
-        host=os.getenv("DB_HOST", "localhost"),
-        user=os.getenv("DB_USER", "root"),
+        host=os.getenv("DB_HOST"),
+        user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
-        database=os.getenv("DB_NAME", "mini_notepad_api"),
-        port=int(os.getenv("DB_PORT", "3306"))
+        database=os.getenv("DB_NAME"),
+        port=int(os.getenv("DB_PORT", "4000")),
+
+        # TiDB SSL configuration
+        ssl_ca=CA_CERT,
+        ssl_verify_cert=True,
+        ssl_verify_identity=True
     )
 
     return connection
