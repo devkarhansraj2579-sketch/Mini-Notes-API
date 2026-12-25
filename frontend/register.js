@@ -1,4 +1,4 @@
-const API_URL ="http://127.0.0.1:8000";
+const API_URL ="https://mini-notes-backend-pb8t.onrender.com";
 const registerForm = document.getElementById("register-form");
 
 registerForm.addEventListener("submit",async function (event) {
