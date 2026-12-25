@@ -1,5 +1,11 @@
 
+/* ==============================
+   MINI NOTES - LOGIN & REGISTER
+================================ */
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+/* Reset */
 
 * {
     margin: 0;
@@ -14,17 +20,22 @@ body {
     min-height: 100vh;
 }
 
+/* Main container */
+
 .login-container {
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 30px 20px;
+
     background:
         radial-gradient(circle at 10% 15%, #e3ebdc 0, transparent 30%),
         radial-gradient(circle at 90% 85%, #e8e5d8 0, transparent 30%),
         #f5f5ed;
 }
+
+/* Login card */
 
 .login-card {
     width: 100%;
@@ -37,6 +48,7 @@ body {
     animation: appear 0.6s ease;
 }
 
+/* Logo */
 
 .logo {
     display: flex;
@@ -64,6 +76,7 @@ body {
     line-height: 1;
 }
 
+/* Welcome section */
 
 .small-heading {
     color: #78977e;
@@ -80,6 +93,7 @@ body {
     font-weight: 600;
     letter-spacing: -1px;
     margin-bottom: 13px;
+    overflow-wrap: anywhere;
 }
 
 .subtitle {
@@ -88,6 +102,8 @@ body {
     line-height: 1.7;
     margin-bottom: 32px;
 }
+
+/* Form */
 
 .form-group {
     margin-bottom: 21px;
@@ -101,6 +117,7 @@ body {
 }
 
 .form-group input {
+    display: block;
     width: 100%;
     padding: 15px;
     border: 1px solid #e4e8df;
@@ -109,7 +126,12 @@ body {
     background: #fafbf8;
     font-family: inherit;
     font-size: 14px;
+    color: #29352d;
     transition: 0.25s ease;
+}
+
+.form-group input::placeholder {
+    color: #a3aaa1;
 }
 
 .form-group input:focus {
@@ -118,10 +140,13 @@ body {
     box-shadow: 0 0 0 4px rgba(120, 151, 126, 0.12);
 }
 
+/* Remember me and forgot password */
+
 .form-options {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 10px;
     margin: 8px 0 26px;
     font-size: 12px;
@@ -132,21 +157,36 @@ body {
     align-items: center;
     gap: 7px;
     color: #777f76;
+    cursor: pointer;
 }
 
 .remember input {
     accent-color: #78977e;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
 }
+
+/* Links */
 
 a {
     color: #66856d;
     text-decoration: none;
     font-weight: 600;
+    transition: color 0.2s ease;
 }
 
 a:hover {
     color: #45644c;
 }
+
+a:focus-visible {
+    outline: 3px solid #78977e;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+/* Login / Register button */
 
 .login-btn {
     width: 100%;
@@ -173,22 +213,40 @@ a:hover {
     box-shadow: 0 8px 18px rgba(88, 116, 94, 0.2);
 }
 
+.login-btn:active {
+    transform: scale(0.98);
+}
+
+.login-btn:focus-visible {
+    outline: 3px solid #78977e;
+    outline-offset: 3px;
+}
+
+/* Messages */
+
 #message {
     font-size: 13px;
     margin-top: 12px;
     text-align: center;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
 }
+
+/* Register link */
 
 .register-link {
     text-align: center;
     margin-top: 27px;
     font-size: 12px;
     color: #929a91;
+    line-height: 1.7;
 }
 
 .register-link a {
     margin-left: 4px;
 }
+
+/* Footer */
 
 .footer-text {
     text-align: center;
@@ -199,23 +257,81 @@ a:hover {
     font-size: 11px;
 }
 
+/* Entrance animation */
+
 @keyframes appear {
     from {
         opacity: 0;
         transform: translateY(15px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
+/* Tablet and mobile */
+
 @media (max-width: 500px) {
+
+    .login-container {
+        padding: 20px 15px;
+    }
+
     .login-card {
         padding: 30px 23px;
+        border-radius: 20px;
+    }
+
+    .logo {
+        margin-bottom: 35px;
+        font-size: 21px;
     }
 
     .welcome-text h1 {
         font-size: 31px;
     }
+
+    .subtitle {
+        margin-bottom: 25px;
+    }
+
+}
+
+/* Very small phones */
+
+@media (max-width: 350px) {
+
+    .login-container {
+        padding: 15px 10px;
+    }
+
+    .login-card {
+        padding: 25px 17px;
+    }
+
+    .welcome-text h1 {
+        font-size: 27px;
+    }
+
+    .form-options {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
 }

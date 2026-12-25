@@ -1,79 +1,142 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name ="viewport" content="with=device-width, initial-scale=1.0">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Login | MINI NOTES</title>
 
-    <link rel ="stylesheet" href="login.css">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sana:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 </head>
+
 <body>
 
     <div class="login-container">
+
         <div class="login-card">
+
+            <!-- Logo -->
             <div class="logo">
+
                 <div class="logo-icon">∞</div>
-                <span> Mini Notes.</span>
+
+                <span>Mini Notes.</span>
+
             </div>
 
+
+            <!-- Welcome Section -->
             <div class="welcome-text">
-                <p class="small-heading"> WELCOME BACK</p>
-                <h1>Sign in to your <br>workspace.</h1>
+
+                <p class="small-heading">WELCOME BACK</p>
+
+                <h1>
+                    Sign in to your <br>
+                    workspace.
+                </h1>
+
                 <p class="subtitle">
                     Your thoughts, ideas and notes are waiting for you.
                 </p>
+
             </div>
 
+
+            <!-- Login Form -->
             <form id="login-form">
 
                 <div class="form-group">
+
                     <label for="email">Email Address</label>
+
                     <input
                         type="email"
                         id="email"
                         placeholder="you@example.com"
+                        autocomplete="email"
                         required
                     >
+
                 </div>
 
+
                 <div class="form-group">
-                    <label for ="password">Password</label>
+
+                    <label for="password">Password</label>
+
                     <input
                         type="password"
                         id="password"
                         placeholder="Enter your password"
+                        autocomplete="current-password"
                         required
                     >
+
                 </div>
 
+
+                <!-- Form Options -->
                 <div class="form-options">
+
                     <label class="remember">
+
                         <input type="checkbox" id="remember">
+
                         Remember me
+
                     </label>
 
-                    <a href="#">Forget password?</a>
+                    <a href="#" onclick="return false;">
+                        Forgot password?
+                    </a>
+
                 </div>
 
+
+                <!-- Login Button -->
                 <button type="submit" class="login-btn">
-                    Sign In <span>-></span>
+
+                    Sign In <span>→</span>
+
                 </button>
 
                 <p id="message"></p>
+
             </form>
 
+
+            <!-- Register Link -->
             <div class="register-link">
+
                 Don't have an account?
+
                 <a href="register.html">Create account</a>
+
             </div>
 
+
+            <!-- Footer -->
             <div class="footer-text">
-                Made for you thoughts ♡
+
+                Made for your thoughts ♡
+
             </div>
+
         </div>
+
     </div>
-<script src="login.js"></script>
+
+    <!-- JavaScript -->
+    <script src="login.js"></script>
 
 </body>
+
 </html>

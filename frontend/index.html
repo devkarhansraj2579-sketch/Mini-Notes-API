@@ -1,53 +1,78 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
 
-    <title>MY NOTES</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mini Notes - My Notes</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<div class = " container">
-    <header>
-        <h1> MY NOTES</h1>
-        <p> YOUR Thoughts, ORGANIZED.</p>
 
-        <button onclick="logout()" class="logout-btn">
-            Logout
-        </button>
-    </header>
+    <div class="container">
 
-    <section class="note-form">
-        <h2> Create n New Note</h2>
+        <!-- Header -->
+        <header>
 
-        <input
-            type="text"
-            id="title"
-            placeholder="Enter note title"
-        >
+            <h1>MY NOTES</h1>
 
-        <textarea
-            id =  "content"
-            placeholder="Write yor note..."
-        ></textarea>
+            <p>Your thoughts, organized.</p>
 
-        <button onclick = "addNote()">
-            Add Note
-        </button>
+            <button onclick="logout()" class="logout-btn">
+                Logout
+            </button>
 
-        <p id="message"></p>
-    </section>
+        </header>
 
-    <section class="notes-section">
-        <h2>Your Saved Notes</h2>
 
-        <div id="notes-list"></div>
-    </section>
-</div>
+        <!-- Create Note Section -->
+        <section class="note-form">
 
-<script src="script.js"></script>
+            <h2>Create a New Note</h2>
+
+            <input
+                type="text"
+                id="title"
+                placeholder="Enter note title"
+                maxlength="100"
+                required
+            >
+
+            <textarea
+                id="content"
+                placeholder="Write your note..."
+                maxlength="10000"
+                required
+            ></textarea>
+
+            <button onclick="addNote()">
+                Add Note
+            </button>
+
+            <p id="message"></p>
+
+        </section>
+
+
+        <!-- Saved Notes Section -->
+        <section class="notes-section">
+
+            <h2>Your Saved Notes</h2>
+
+            <div id="notes-list"></div>
+
+        </section>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
 </body>
+
 </html>

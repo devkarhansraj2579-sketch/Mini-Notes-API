@@ -1,59 +1,84 @@
+
 const API_URL = "http://127.0.0.1:8000";
 
 const loginForm = document.getElementById("login-form");
 
 loginForm.addEventListener("submit", async function(event) {
-   event.preventDefault();
 
-   const email = document.getElementById("email").value.trim();
-   const password = document.getElementById("password").value;
-   const remember = document.getElementById("remember").checked;
-   const message = document.getElementById("message");
+    event.preventDefault();
 
-   message.textContent = "logging in...";
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const remember = document.getElementById("remember").checked;
+    const message = document.getElementById("message");
 
-   try {
-       const response = await fetch(`${API_URL}/login`, {
-           method: "POST",
+    // Basic validation
+    if (!email || !password) {
+        message.textContent = "Please enter your email and password.";
+        return;
+    }
 
-           headers: {
-               "Content-Type": "application/json"
-           },
+    message.textContent = "Logging in...";
 
-           body: JSON.stringify({
-               email: email,
-               password: password
-           })
-       });
+    try {
+        const response = await fetch(`${API_URL}/login`, {
 
-       const data = await response.json();
+            method: "POST",
 
-       if (!response.ok) {
-           throw new Error(data.detail || "Login failed");
-       }
+            headers: {
+                "Content-Type": "application/json"
+            },
 
-       //clear any previous login token
-       localStorage.removeItem("mini_notes_token");
-       sessionStorage.removeItem("mini_notes_token");
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
 
-       //Save token according to Remember me
-       if (remember) {
-           localStorage.setItem(
-               "mini_notes_token",
-               data.access_token
-           );
-       }  else {
-           sessionStorage.setItem(
-               "mini_notes_token",
-               data.access_token
-           );
-       }
+        const data = await response.json();
 
-       message.textContent = "Login successfully!";
+        if (!response.ok) {
+            throw new Error(
+                typeof data.detail === "string"
+                    ? data.detail
+                    : "Login failed. Please check your details."
+            );
+        }
 
-       //open notes dashboard
-       window.location.href = "index.html";
-   } catch (error) {
-       message.textContent = error.message;
-   }
+        // Check whether access token exists
+        if (!data.access_token) {
+            throw new Error("Login failed. Authentication token missing.");
+        }
+
+        // Clear previous login token
+        localStorage.removeItem("mini_notes_token");
+        sessionStorage.removeItem("mini_notes_token");
+
+        // Save token according to Remember me
+        if (remember) {
+
+            localStorage.setItem(
+                "mini_notes_token",
+                data.access_token
+            );
+
+        } else {
+
+            sessionStorage.setItem(
+                "mini_notes_token",
+                data.access_token
+            );
+        }
+
+        message.textContent = "Login successful!";
+
+        // Open notes dashboard
+        window.location.href = "index.html";
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+    }
+
 });
