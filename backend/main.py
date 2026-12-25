@@ -1,3 +1,4 @@
+
 import os
 import jwt
 
@@ -14,6 +15,12 @@ from fastapi import (
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
+from pydantic import (
+    BaseModel,
+    Field,
+    EmailStr,
+    field_validator
+)
 
 from pwdlib import PasswordHash
 
@@ -54,27 +61,30 @@ security = HTTPBearer(auto_error=False)
 # CORS CONFIGURATION
 # ==========================================
 
+allowed_origins = [
+    "http://localhost:63342",
+    "http://127.0.0.1:5500",
+    "http://localhost:5500"
+]
+
+# Add deployed frontend URL through environment variable.
+frontend_url = os.getenv("FRONTEND_URL")
+
+if frontend_url:
+    allowed_origins.append(frontend_url.rstrip("/"))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:63342",
-        "http://127.0.0.1:5500",
-        "http://localhost:5500"
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"]
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"]
 )
 
 
 # ==========================================
 # PYDANTIC MODELS
 # ==========================================
-
-
-
-from pydantic import BaseModel, Field, EmailStr, field_validator
-
 
 class Note(BaseModel):
     title: str = Field(min_length=1, max_length=100)
@@ -86,10 +96,11 @@ class Note(BaseModel):
         value = value.strip()
 
         if not value:
-            raise ValueError("This field cannot contain only spaces.")
+            raise ValueError(
+                "This field cannot contain only spaces."
+            )
 
         return value
-
 
 
 class UserRegister(BaseModel):
@@ -103,7 +114,9 @@ class UserRegister(BaseModel):
         value = value.strip()
 
         if not value:
-            raise ValueError("Name cannot contain only spaces.")
+            raise ValueError(
+                "Name cannot contain only spaces."
+            )
 
         return value
 
@@ -128,6 +141,7 @@ def home():
 # ==========================================
 # USER REGISTRATION API
 # ==========================================
+
 @app.post("/register")
 def register_user(user: UserRegister):
 
@@ -199,6 +213,7 @@ def register_user(user: UserRegister):
         if connection is not None:
             connection.close()
 
+
 # ==========================================
 # USER LOGIN API
 # ==========================================
@@ -210,16 +225,21 @@ def login_user(user: UserLogin):
     cursor = None
 
     try:
+        print("STEP 1: Starting login")
+
         connection = get_connection()
+        print("STEP 2: Database connected")
+
         cursor = connection.cursor(dictionary=True)
 
-        # Find user by email
         cursor.execute(
             "SELECT * FROM users WHERE email = %s",
             (str(user.email),)
         )
+        print("STEP 3: SQL query executed")
 
         existing_user = cursor.fetchone()
+        print("STEP 4: User fetched:", existing_user is not None)
 
         if existing_user is None:
             raise HTTPException(
@@ -227,11 +247,14 @@ def login_user(user: UserLogin):
                 detail="Invalid email or password"
             )
 
-        # Verify password
+        print("STEP 5: Verifying password")
+
         is_valid = password_hash.verify(
             user.password,
             existing_user["password_hash"]
         )
+        print("PASSWORD MATCH:", is_valid)
+        print("STEP 6: Password verification:", is_valid)
 
         if not is_valid:
             raise HTTPException(
@@ -239,7 +262,6 @@ def login_user(user: UserLogin):
                 detail="Invalid email or password"
             )
 
-        # Create JWT token
         expiration = datetime.now(timezone.utc) + timedelta(
             minutes=ACCESS_TOKEN_EXPIRE_MINUTES
         )
@@ -255,6 +277,8 @@ def login_user(user: UserLogin):
             algorithm=ALGORITHM
         )
 
+        print("STEP 7: JWT generated")
+
         return {
             "message": "Login successful!",
             "access_token": access_token,
@@ -266,8 +290,11 @@ def login_user(user: UserLogin):
             }
         }
 
-    except Error as error:
-        print(f"Database query error: {error}")
+    except HTTPException:
+        raise
+
+    except Exception as error:
+        print("LOGIN ERROR:", type(error).__name__, str(error))
 
         raise HTTPException(
             status_code=500,
@@ -289,6 +316,7 @@ def login_user(user: UserLogin):
 def get_current_user(
     credentials: HTTPAuthorizationCredentials | None = Depends(security)
 ):
+
     if credentials is None:
         raise HTTPException(
             status_code=401,
@@ -297,7 +325,6 @@ def get_current_user(
 
     token = credentials.credentials
 
-    # Verify JWT token
     try:
         payload = jwt.decode(
             token,
@@ -319,7 +346,6 @@ def get_current_user(
             detail="Invalid or expired token"
         )
 
-    # Fetch authenticated user from database
     connection = None
     cursor = None
 
@@ -381,11 +407,6 @@ def get_my_profile(
 # API 1: CREATE A NOTE
 # ==========================================
 
-
-# ==========================================
-# API 1: CREATE A NOTE
-# ==========================================
-
 @app.post("/notes")
 def create_note(
     note: Note,
@@ -396,7 +417,6 @@ def create_note(
     cursor = None
 
     try:
-
         connection = get_connection()
         cursor = connection.cursor()
 
@@ -419,22 +439,22 @@ def create_note(
         }
 
     except Error as error:
-       if connection is not None:
-           connection.rollback()
+        if connection is not None:
+            connection.rollback()
 
-       print("Database error:",error)
-       raise HTTPException(
-           status_code=500,
-           detail="Database error occurred."
-       )
+        print(f"Database error: {error}")
+
+        raise HTTPException(
+            status_code=500,
+            detail="Database error occurred."
+        )
 
     finally:
-       if cursor is not None:
-           cursor.close()
+        if cursor is not None:
+            cursor.close()
 
-       if connection is not None:
-           connection.close()
-
+        if connection is not None:
+            connection.close()
 
 
 # ==========================================
@@ -445,6 +465,7 @@ def create_note(
 def get_notes(
     current_user: dict = Depends(get_current_user)
 ):
+
     connection = None
     cursor = None
 
@@ -491,6 +512,7 @@ def get_note(
     note_id: int,
     current_user: dict = Depends(get_current_user)
 ):
+
     connection = None
     cursor = None
 
@@ -545,6 +567,7 @@ def update_note(
     note: Note,
     current_user: dict = Depends(get_current_user)
 ):
+
     connection = None
     cursor = None
 
@@ -622,6 +645,7 @@ def delete_note(
     note_id: int,
     current_user: dict = Depends(get_current_user)
 ):
+
     connection = None
     cursor = None
 

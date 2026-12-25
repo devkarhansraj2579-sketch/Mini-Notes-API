@@ -1,0 +1,8 @@
+
+fastapi
+uvicorn
+mysql-connector-python
+python-dotenv
+PyJWT
+pwdlib[argon2]
+email-validator
